@@ -1,0 +1,34 @@
+# following pipeline will NOT trigger on NEW BRANCH being pushed if
+# - (1) we use `trigger: paths:`
+# - (2) new branch is on an old commit (thus brings no changes)
+# - (3) new branch is on a commit that has changes but they dont match `path` filter
+# HOWEVER, if we remove `path` setting, then sucn new branch on an old-known commit (pushed earlier) WILL TRIGGER CI
+# This is NOT a consistient behavior. I.e., if path contains only `exclude` filter than "zero change" logically matches it
+# and one would expect this filter to match the state of repo.
+# Fast-forwarding existing branch forward to a commit that was already part of other branch (or was part of some pipeline run) 
+# TRIGGERS NEW RUN (taking filters into account).
+# 
+# This behavior makes no sense.
+# 
+# It seems a niche situation but it is nontheless tricky one and will canuse confusion.
+
+trigger:
+  batch: true
+  branches:
+    include:
+      - '*'
+    exclude:
+      - "some-irrelevant-branch"
+  paths:
+    exclude:
+      - irrelevant-file-dont-bother
+
+pool:
+  vmImage: ubuntu-latest
+
+
+steps:
+- checkout: none
+- bash: |
+    echo "reason for trigger value: [$BUILD_REASON]"
+    echo "branch that triggered: [$BUILD_SOURCEBRANCH]"
