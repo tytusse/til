@@ -4,6 +4,9 @@
 - `nix-collect-garbage --delete-older-than 30d` - delete older than 30d
 - `sudo nix-channel --list` list channells (note the `sudo` - usually needed)
 
+# updating flake nix
+Go to folder where flake is, `nix flake update`, commit changes then `nixos-rebuild xxx`
+
 # updating non-flake nix
 General guide is on nix wiki [here](https://wiki.nixos.org/wiki/Updating_NixOS#For_non-flake_configurations)
 TL;DR; - **execute all `nix-channel` commands as ROOT**, otherwise it wont work on standard installations.
